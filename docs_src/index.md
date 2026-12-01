@@ -25,8 +25,8 @@ Here is an example client and factory:
 
 class RandomAgent : public tt::Client {
     public:
-    RandomAgent(const std::string &url, int port):
-    tt::Client("random", "", tt::Role::NONE, "", url, port) {}
+    RandomAgent():
+    tt::Client("random", "", tt::Role::NONE) {}
 
     int onChoice(const tt::Status* status) override {
         const auto& choices = status->getChoices();
@@ -41,7 +41,7 @@ class RandomAgent : public tt::Client {
 class RandomAgentFactory : public tt::ClientFactory {
     public:
         std::unique_ptr<tt::Client> create() const override {
-            return std::make_unique<RandomAgent>("localhost", 9005);
+            return std::make_unique<RandomAgent>();
         }
 };
 

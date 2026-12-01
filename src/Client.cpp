@@ -26,7 +26,9 @@ using namespace tt;
 // Setting static strings
 const std::string Client::ENVIRONMENT_VARIABLE_PASSWORD = "password";
 const std::string Client::ENVIRONMENT_VARIABLE_API_KEY = "apikey";
+const std::string Client::ENVIRONMENT_VARIABLE_URL = "url";
 const std::string Client::DEFAULT_URL = "localhost";
+const std::string Client::ENVIRONMENT_VARIABLE_PORT = "port";
 const int Client::DEFAULT_PORT = 9005;
 
 Client::Client(const std::string& name, const std::string& password, const std::string& world, Role role, const std::string& partner, const char* key, const std::string& url, int port):
@@ -45,14 +47,23 @@ url(url), port(port), external()
     registerMessageTypes();
 }
 
-Client::Client(const std::string& name, const std::string& world, Role role, const std::string& partner, const std::string& url, int port):
-Client(name, std::getenv(ENVIRONMENT_VARIABLE_PASSWORD.c_str()), world, role, partner, std::getenv(ENVIRONMENT_VARIABLE_API_KEY.c_str()), url, port)
-{
-}
 
 Client::Client(const std::string& name, const std::string& world, Role role, const std::string& partner):
-Client(name, world, role, partner, DEFAULT_URL, DEFAULT_PORT) 
+Client(
+    name, 
+    std::getenv(ENVIRONMENT_VARIABLE_PASSWORD.c_str()),
+    world, 
+    role, 
+    partner, 
+    std::getenv(ENVIRONMENT_VARIABLE_API_KEY.c_str()),
+    getURL(), 
+    getPort()
+) 
 {
+
+}
+
+std::string getURL() {
 
 }
 
@@ -525,6 +536,22 @@ std::unique_ptr<Message> tt::Client::processMessage(const char *data, int length
         std::cerr << "Unknown message type: " << type << std::endl;
     }
     return msg;
+}
+
+std::string tt::Client::getURL()
+{
+    const char* url = std::getenv(ENVIRONMENT_VARIABLE_API_KEY.c_str());
+    if(url == nullptr)
+        url = DEFAULT_URL.c_str();
+    return url;
+}
+
+int tt::Client::getPort()
+{
+    const char* port = std::getenv(ENVIRONMENT_VARIABLE_PORT.c_str());
+    if (port == nullptr)
+        port = std::to_string(DEFAULT_PORT).c_str();
+    return std::stoi(port);
 }
 
 void tt::Client::close()
