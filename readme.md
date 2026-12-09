@@ -42,3 +42,28 @@ doxygen Doxyfile
 
 The [documentation](https://gsbirch.github.io/tt-client-cpp) includes a short
 description, example, and API reference.
+
+## License
+
+This Tandem Tales library was developed by Gage Birchmeier, research assistant
+in the Department of Computer Science at the University of Kentucky. It is part
+of the larger Tandem Tales project, which is overseens by Stephen G. Ware PhD,
+Associate Professor of Computer Science at the University of Kentucky.
+Development was sponsored in part by a grant from the US National Science
+Foundation (Grant #2145153) and the US Army Research Office (Grant
+W911NF-24-1-0195).
+
+Tandem Tales is released under the GNU General Public License version 3.0 (GPL
+3). This means you are free to share and modify this software, even for
+commercial purposes, as long as you give credit to the original creators and you
+also release your modifications under the GPL 3 license. See the license file
+for details. The University of Kentucky retains all rights not specifically
+granted.
+
+To license Tandem Tales or this library for a project not compatible with the
+terms of the GPL license, contact the University of Kentucky Office of
+Technology Commercialization at <otcinfo@uky.edu>.
+
+## Version History
+
+- Version 1.0.0: First major release.
